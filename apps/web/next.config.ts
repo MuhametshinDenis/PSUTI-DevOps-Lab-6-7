@@ -1,12 +1,12 @@
-import path from "node:path";
-import type { NextConfig } from "next";
+import path from "node:path"
+import type { NextConfig } from "next"
 
-const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const isGitHubPages = process.env.GITHUB_PAGES === "true"
 
 const nextConfig: NextConfig = {
   ...(isGitHubPages
-      ? {}
-      : {
+    ? {}
+    : {
         cacheComponents: true,
         partialPrefetching: true,
       }),
@@ -31,6 +31,6 @@ const nextConfig: NextConfig = {
   }),
 
   outputFileTracingRoot: path.join(import.meta.dirname, "../../"),
-};
+}
 
-export default nextConfig;
+export default nextConfig

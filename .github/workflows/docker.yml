@@ -21,10 +21,10 @@ env:
   DATABASE_NAME: postgres
 
   APPLICATION_API_PORT: 8000
-  DOMAIN: stank-henchman-come.ngrok-free.dev
+  DOMAIN: muhametshindenis.github.io
 
   NODE_ENV: production
-  CORS_ORIGIN: https://stank-henchman-come.ngrok-free.dev,http://localhost:3000
+  CORS_ORIGIN: https://muhametshindenis.github.io,http://localhost:3000
   CORS_CREDENTIALS: "true"
 
   AUTH_TOKEN_SECRET: dev-barberbook-token-secret
@@ -61,10 +61,10 @@ jobs:
           DATABASE_URL=postgresql://username:password@database:5432/postgres
 
           APPLICATION_API_PORT=8000
-          DOMAIN=stank-henchman-come.ngrok-free.dev
+          DOMAIN=muhametshindenis.github.io
 
           NODE_ENV=production
-          CORS_ORIGIN=https://stank-henchman-come.ngrok-free.dev,http://localhost:3000
+          CORS_ORIGIN=https://muhametshindenis.github.io,http://localhost:3000
           CORS_CREDENTIALS=true
 
           AUTH_TOKEN_SECRET=dev-barberbook-token-secret

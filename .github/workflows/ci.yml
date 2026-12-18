@@ -19,10 +19,10 @@ env:
   DATABASE_URL: postgresql://username:password@localhost:5432/postgres
 
   APPLICATION_API_PORT: 8000
-  DOMAIN: stank-henchman-come.ngrok-free.dev
-  APPLICATION_API_URL: https://stank-henchman-come.ngrok-free.dev/api
+  DOMAIN: muhametshindenis.github.io
+  APPLICATION_API_URL: https://muhametshindenis.github.io/api
 
-  CORS_ORIGIN: https://stank-henchman-come.ngrok-free.dev,http://localhost:3000
+  CORS_ORIGIN: https://muhametshindenis.github.io,http://localhost:3000
   CORS_CREDENTIALS: "true"
 
   AUTH_TOKEN_SECRET: dev-barberbook-token-secret
