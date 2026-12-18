@@ -8,41 +8,43 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: username
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DATABASE_USERNAME:-username}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-password}
+      POSTGRES_DB: ${DATABASE_NAME:-postgres}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
       - laba-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U username -d postgres"]
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${DATABASE_USERNAME:-username} -d ${DATABASE_NAME:-postgres}
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
 
   api:
-    image: ghcr.io/muhametshindenis/barberbook-api:latest
+    image: ghcr.io/${GHCR_OWNER}/barberbook-api:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: apps/api/Dockerfile
     container_name: api
     restart: always
     ports:
-      - "8000:8000"
+      - "${APPLICATION_API_PORT:-8000}:8000"
     environment:
-      NODE_ENV: development
-      DATABASE_URL: postgresql://username:password@database:5432/postgres
+      NODE_ENV: ${NODE_ENV:-production}
+      DATABASE_URL: postgresql://${DATABASE_USERNAME:-username}:${DATABASE_PASSWORD:-password}@database:5432/${DATABASE_NAME:-postgres}
       DATABASE_HOST: database
       DATABASE_PORT: 5432
-      DATABASE_USERNAME: username
-      DATABASE_PASSWORD: password
-      DATABASE_NAME: postgres
-      CORS_ORIGIN: https://stank-henchman-come.ngrok-free.dev,http://localhost:3000
-      CORS_CREDENTIALS: "true"
-      AUTH_TOKEN_SECRET: dev-barberbook-token-secret
-      AUTH_TOKEN_TTL_SECONDS: 604800
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-username}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-password}
+      DATABASE_NAME: ${DATABASE_NAME:-postgres}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      CORS_CREDENTIALS: ${CORS_CREDENTIALS:-true}
+      AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:-dev-barberbook-token-secret}
+      AUTH_TOKEN_TTL_SECONDS: ${AUTH_TOKEN_TTL_SECONDS:-604800}
       APPLICATION_API_PORT: 8000
     depends_on:
       database:
@@ -51,7 +53,7 @@ services:
       - laba-network
 
   web:
-    image: ghcr.io/muhametshindenis/barberbook-web:latest
+    image: ghcr.io/${GHCR_OWNER}/barberbook-web:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: apps/web/Dockerfile
@@ -63,7 +65,7 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: 0.0.0.0
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     depends_on:
       - api
     networks:
