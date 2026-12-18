@@ -96,7 +96,11 @@ export function ServerForm({
         </CardContent>
         <CardFooter>
           <Button type="submit" disabled={pending}>
-            {pending ? <Spinner data-icon="inline-start" /> : <ServerIcon data-icon="inline-start" />}
+            {pending ? (
+              <Spinner data-icon="inline-start" />
+            ) : (
+              <ServerIcon data-icon="inline-start" />
+            )}
             {pending ? "Проверка…" : submitLabel}
           </Button>
         </CardFooter>

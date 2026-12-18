@@ -10,6 +10,25 @@ on:
 permissions:
   contents: read
 
+env:
+  NODE_ENV: development
+  DATABASE_USERNAME: username
+  DATABASE_PASSWORD: password
+  DATABASE_HOST: localhost
+  DATABASE_PORT: 5432
+  DATABASE_NAME: postgres
+  DATABASE_URL: postgresql://username:password@localhost:5432/postgres
+
+  APPLICATION_API_PORT: 8000
+  DOMAIN: stank-henchman-come.ngrok-free.dev
+  APPLICATION_API_URL: https://stank-henchman-come.ngrok-free.dev/api
+
+  CORS_ORIGIN: https://stank-henchman-come.ngrok-free.dev,http://localhost:3000
+  CORS_CREDENTIALS: "true"
+
+  AUTH_TOKEN_SECRET: dev-barberbook-token-secret
+  AUTH_TOKEN_TTL_SECONDS: 604800
+
 jobs:
   api:
     name: API — lint, tests, build
@@ -36,13 +55,13 @@ jobs:
       - name: Generate Prisma Client
         run: pnpm --filter @repo/database database:generate
 
-      - name: Lint API
+      - name: Lint
         run: pnpm --filter api lint
 
-      - name: Test API
+      - name: Tests
         run: pnpm --filter api test
 
-      - name: Build API
+      - name: Build
         run: pnpm --filter api build
 
   web:
@@ -67,10 +86,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint Web
+      - name: Lint
         run: pnpm --filter web lint
 
-      - name: Build Web
+      - name: Build
         run: pnpm --filter web build
 
   compose:
@@ -81,10 +100,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Create infrastructure env
+        run: |
+          cat > infra/.env <<'EOF'
+          GHCR_OWNER=muhametshindenis
+          IMAGE_TAG=latest
+          DATABASE_USERNAME=username
+          DATABASE_PASSWORD=password
+          DATABASE_HOST=database
+          DATABASE_PORT=5432
+          DATABASE_NAME=postgres
+          APPLICATION_API_PORT=8000
+          DOMAIN=stank-henchman-come.ngrok-free.dev
+          EOF
+
       - name: Validate Compose
-        env:
-          GHCR_OWNER: ${{ github.repository_owner }}
-          IMAGE_TAG: latest
         run: |
           docker compose \
             --env-file infra/.env \
