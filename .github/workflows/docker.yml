@@ -51,25 +51,23 @@ jobs:
         run: |
           cat > infra/.env <<'EOF'
           GHCR_OWNER=muhametshindenis
-          IMAGE_TAG=latest
-
+          IMAGE_TAG=${{ github.sha }}
           DATABASE_USERNAME=username
           DATABASE_PASSWORD=password
           DATABASE_HOST=database
           DATABASE_PORT=5432
           DATABASE_NAME=postgres
           DATABASE_URL=postgresql://username:password@database:5432/postgres
-
           APPLICATION_API_PORT=8000
           DOMAIN=muhametshindenis.github.io
-
           NODE_ENV=production
           CORS_ORIGIN=https://muhametshindenis.github.io,http://localhost:3000
           CORS_CREDENTIALS=true
-
           AUTH_TOKEN_SECRET=dev-barberbook-token-secret
           AUTH_TOKEN_TTL_SECONDS=604800
           EOF
+          
+          sed -i "s/IMAGE_TAG=.*/IMAGE_TAG=${IMAGE_TAG}/" infra/.env
 
       - name: Login to GHCR
         uses: docker/login-action@v3
@@ -97,7 +95,7 @@ jobs:
           docker tag \
             ghcr.io/${GHCR_OWNER}/barberbook-api:${IMAGE_TAG} \
             ghcr.io/${GHCR_OWNER}/barberbook-api:latest
-
+          
           docker tag \
             ghcr.io/${GHCR_OWNER}/barberbook-web:${IMAGE_TAG} \
             ghcr.io/${GHCR_OWNER}/barberbook-web:latest
