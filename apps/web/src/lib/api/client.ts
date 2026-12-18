@@ -31,7 +31,10 @@ export function createApiClient(baseUrl: string, token: string | null) {
       return response.data
     },
     register: async (body: RegisterDto) => {
-      const response = await http.post<AuthResponseDto>("/v1/auth/register", body)
+      const response = await http.post<AuthResponseDto>(
+        "/v1/auth/register",
+        body
+      )
       return response.data
     },
     login: async (body: LoginDto) => {

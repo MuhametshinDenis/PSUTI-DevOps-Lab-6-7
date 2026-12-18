@@ -127,9 +127,7 @@ function Workspace() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h1 className="text-2xl font-semibold">BarberBook</h1>
-            <p className="text-sm text-muted-foreground">
-              Запись к мастерам
-            </p>
+            <p className="text-sm text-muted-foreground">Запись к мастерам</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">{apiUrl}</Badge>
@@ -265,7 +263,9 @@ function ServicesPanel() {
                   <TableCell>{formatMoney(service.price)}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Badge variant={service.isActive ? "secondary" : "outline"}>
+                      <Badge
+                        variant={service.isActive ? "secondary" : "outline"}
+                      >
                         {service.isActive ? "Активна" : "Скрыта"}
                       </Badge>
                       {user?.role === "ADMIN" ? (
@@ -293,7 +293,9 @@ function ServicesPanel() {
         {update.error ? (
           <Alert variant="destructive">
             <AlertTitle>Не удалось изменить услугу</AlertTitle>
-            <AlertDescription>{readErrorMessage(update.error)}</AlertDescription>
+            <AlertDescription>
+              {readErrorMessage(update.error)}
+            </AlertDescription>
           </Alert>
         ) : null}
       </CardContent>
@@ -397,7 +399,9 @@ function BarbersPanel() {
     queryKey: ["barbers", apiUrl, token],
     queryFn: () => client.listBarbers(),
   })
-  const names = new Map(services.data?.map((service) => [service.id, service.name]))
+  const names = new Map(
+    services.data?.map((service) => [service.id, service.name])
+  )
 
   return (
     <QueryState
@@ -419,7 +423,9 @@ function BarbersPanel() {
         {barbers.data?.map((barber) => (
           <Card key={barber.id}>
             <CardHeader>
-              <CardTitle>{personName(barber.firstName, barber.lastName)}</CardTitle>
+              <CardTitle>
+                {personName(barber.firstName, barber.lastName)}
+              </CardTitle>
               <CardDescription>{barber.bio || "Без описания"}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
@@ -463,8 +469,7 @@ function AppointmentsPanel() {
   const appointments = useQuery({
     queryKey: ["appointments", apiUrl, token, status],
     enabled: Boolean(token),
-    queryFn: () =>
-      client.listAppointments(status === "ALL" ? {} : { status }),
+    queryFn: () => client.listAppointments(status === "ALL" ? {} : { status }),
   })
   const services = useQuery({
     queryKey: ["services", apiUrl, token],
@@ -485,13 +490,8 @@ function AppointmentsPanel() {
     onError: (caught) => setError(readErrorMessage(caught)),
   })
   const changeStatus = useMutation({
-    mutationFn: ({
-      id,
-      next,
-    }: {
-      id: number
-      next: AppointmentStatus
-    }) => client.updateAppointmentStatus(id, { status: next }),
+    mutationFn: ({ id, next }: { id: number; next: AppointmentStatus }) =>
+      client.updateAppointmentStatus(id, { status: next }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["appointments"] })
     },
@@ -635,19 +635,26 @@ function AppointmentsPanel() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge>{STATUS_LABEL[appointment.status]}</Badge>
                     {user
-                      ? nextStatuses(appointment.status, user.role).map((next) => (
-                          <Button
-                            key={next}
-                            size="sm"
-                            variant={next === "CANCELLED" ? "destructive" : "outline"}
-                            disabled={changeStatus.isPending}
-                            onClick={() =>
-                              changeStatus.mutate({ id: appointment.id, next })
-                            }
-                          >
-                            {STATUS_LABEL[next]}
-                          </Button>
-                        ))
+                      ? nextStatuses(appointment.status, user.role).map(
+                          (next) => (
+                            <Button
+                              key={next}
+                              size="sm"
+                              variant={
+                                next === "CANCELLED" ? "destructive" : "outline"
+                              }
+                              disabled={changeStatus.isPending}
+                              onClick={() =>
+                                changeStatus.mutate({
+                                  id: appointment.id,
+                                  next,
+                                })
+                              }
+                            >
+                              {STATUS_LABEL[next]}
+                            </Button>
+                          )
+                        )
                       : null}
                   </div>
                 </TableCell>
@@ -832,11 +839,21 @@ function AccountPanel() {
               <>
                 <Field>
                   <FieldLabel htmlFor="first-name">Имя</FieldLabel>
-                  <Input id="first-name" name="firstName" required maxLength={100} />
+                  <Input
+                    id="first-name"
+                    name="firstName"
+                    required
+                    maxLength={100}
+                  />
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="last-name">Фамилия</FieldLabel>
-                  <Input id="last-name" name="lastName" required maxLength={100} />
+                  <Input
+                    id="last-name"
+                    name="lastName"
+                    required
+                    maxLength={100}
+                  />
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="phone">Телефон</FieldLabel>

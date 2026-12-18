@@ -1,10 +1,7 @@
 export type UserRole = "CLIENT" | "BARBER" | "ADMIN"
 
 export type AppointmentStatus =
-  | "PENDING"
-  | "CONFIRMED"
-  | "CANCELLED"
-  | "COMPLETED"
+  "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED"
 
 export interface ApiErrorDto {
   statusCode: number
