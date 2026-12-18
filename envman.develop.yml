@@ -1,0 +1,88 @@
+variables:
+  # ==========================================================================
+  # Shared / reference-only
+  # ==========================================================================
+  shared:
+    domain:
+      name: DOMAIN
+      value: 'stank-henchman-come.ngrok-free.dev'
+      scope: []
+
+  # ==========================================================================
+  # Application
+  # ==========================================================================
+  application:
+    api:
+      url:
+        name: APPLICATION_API_URL
+        value: 'https://${DOMAIN}/api'
+        scope: [ ]
+      port:
+        name: APPLICATION_API_PORT
+        value: '8000'
+        scope: [api]
+
+  # ==========================================================================
+  # Runtime
+  # ==========================================================================
+  runtime:
+    # Shows the launch mode as "production" or "development". Defaults to "development".
+    node_env:
+      name: NODE_ENV
+      value: 'development'
+      scope: [api]
+
+  # ==========================================================================
+  # Database
+  # ==========================================================================
+  database:
+    username:
+      name: DATABASE_USERNAME
+      value: 'username'
+      scope: [api, infra, database]
+    password:
+      name: DATABASE_PASSWORD
+      value: 'password'
+      scope: [api, infra, database]
+    host:
+      name: DATABASE_HOST
+      value: 'localhost'
+      scope: [api, database]
+    port:
+      name: DATABASE_PORT
+      value: '5432'
+      scope: [api, infra, database]
+    name:
+      name: DATABASE_NAME
+      value: 'postgres'
+      scope: [api, infra, database]
+    url:
+      name: DATABASE_URL
+      value: 'postgresql://${DATABASE_USERNAME}:${DATABASE_PASSWORD}@${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME}'
+      scope: [api, database]
+
+  # ==========================================================================
+  # Cors
+  # ==========================================================================
+  cors:
+    origin:
+      name: CORS_ORIGIN
+      value: 'https://${DOMAIN},http://localhost:3000'
+      scope: [api]
+    credentials:
+      name: CORS_CREDENTIALS
+      value: true
+      scope: [api]
+
+  # ==========================================================================
+  # Auth
+  # ==========================================================================
+  auth:
+    token_secret:
+      name: AUTH_TOKEN_SECRET
+      value: 'dev-barberbook-token-secret'
+      scope: [api]
+    token_ttl_seconds:
+      name: AUTH_TOKEN_TTL_SECONDS
+      value: '604800'
+      scope: [api]

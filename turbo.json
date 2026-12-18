@@ -16,6 +16,23 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "compose:up": {
+      "cache": false
+    },
+    "database:migrate": {
+      "cache": false,
+      "interactive": true
+    },
+    "database:reset": {
+      "cache": false,
+      "interactive": true
+    },
+    "database:generate": {
+      "cache": false
+    },
+    "database:seed": {
+      "cache": false
     }
   }
 }

@@ -1,0 +1,79 @@
+name: Docker
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    name: Build and publish Docker images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Set image metadata
+        run: |
+          echo "GHCR_OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Docker images
+        env:
+          GHCR_OWNER: ${{ env.GHCR_OWNER }}
+          IMAGE_TAG: ${{ env.IMAGE_TAG }}
+        run: |
+          docker compose \
+            --env-file infra/.env \
+            -f infra/docker-compose.yml \
+            build api web
+
+      - name: Push Docker images
+        env:
+          GHCR_OWNER: ${{ env.GHCR_OWNER }}
+          IMAGE_TAG: ${{ env.IMAGE_TAG }}
+        run: |
+          docker compose \
+            --env-file infra/.env \
+            -f infra/docker-compose.yml \
+            push api web
+
+      - name: Tag images as latest
+        run: |
+          docker tag \
+            ghcr.io/${GHCR_OWNER}/barberbook-api:${IMAGE_TAG} \
+            ghcr.io/${GHCR_OWNER}/barberbook-api:latest
+
+          docker tag \
+            ghcr.io/${GHCR_OWNER}/barberbook-web:${IMAGE_TAG} \
+            ghcr.io/${GHCR_OWNER}/barberbook-web:latest
+
+      - name: Push latest images
+        run: |
+          docker push ghcr.io/${GHCR_OWNER}/barberbook-api:latest
+          docker push ghcr.io/${GHCR_OWNER}/barberbook-web:latest

@@ -1,0 +1,77 @@
+name: laba
+
+services:
+  database:
+    image: postgres:17.10
+    container_name: postgres
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - laba-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U username -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  api:
+    image: ghcr.io/muhametshindenis/barberbook-api:latest
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    container_name: api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://username:password@database:5432/postgres
+      DATABASE_HOST: database
+      DATABASE_PORT: 5432
+      DATABASE_USERNAME: username
+      DATABASE_PASSWORD: password
+      DATABASE_NAME: postgres
+      CORS_ORIGIN: https://stank-henchman-come.ngrok-free.dev,http://localhost:3000
+      CORS_CREDENTIALS: "true"
+      AUTH_TOKEN_SECRET: dev-barberbook-token-secret
+      AUTH_TOKEN_TTL_SECONDS: 604800
+      APPLICATION_API_PORT: 8000
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - laba-network
+
+  web:
+    image: ghcr.io/muhametshindenis/barberbook-web:latest
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    container_name: web
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - api
+    networks:
+      - laba-network
+
+volumes:
+  postgres-data:
+
+networks:
+  laba-network:
+    driver: bridge

@@ -1,0 +1,30 @@
+model Barber {
+  id       Int     @id @default(autoincrement())
+  userId   Int     @unique @map("user_id")
+  bio      String?
+  isActive Boolean @default(true) @map("is_active")
+
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  services     BarberService[]
+  workingHours WorkingHour[]
+  appointments Appointment[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("barbers")
+}
+
+/// One continuous shift per weekday. ISO weekday: 1 = Monday … 7 = Sunday.
+model WorkingHour {
+  id        Int      @id @default(autoincrement())
+  barberId  Int      @map("barber_id")
+  weekday   Int
+  startTime DateTime @map("start_time") @db.Time(0)
+  endTime   DateTime @map("end_time") @db.Time(0)
+
+  barber Barber @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  @@unique([barberId, weekday])
+  @@map("working_hours")
+}

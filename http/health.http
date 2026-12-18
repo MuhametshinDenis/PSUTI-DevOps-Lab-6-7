@@ -1,0 +1,1 @@
+GET {{baseUrl}}/v1/health

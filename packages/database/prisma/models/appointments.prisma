@@ -1,0 +1,30 @@
+enum AppointmentStatus {
+  PENDING   @map("pending")
+  CONFIRMED @map("confirmed")
+  CANCELLED @map("cancelled")
+  COMPLETED @map("completed")
+
+  @@map("appointment_statuses")
+}
+
+model Appointment {
+  id        Int               @id @default(autoincrement())
+  clientId  Int               @map("client_id")
+  barberId  Int               @map("barber_id")
+  serviceId Int               @map("service_id")
+  startsAt  DateTime          @map("starts_at")
+  endsAt    DateTime          @map("ends_at")
+  status    AppointmentStatus @default(PENDING)
+  note      String?
+
+  client  User    @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  barber  Barber  @relation(fields: [barberId], references: [id], onDelete: Restrict)
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([barberId, startsAt])
+  @@index([clientId, startsAt])
+  @@map("appointments")
+}
