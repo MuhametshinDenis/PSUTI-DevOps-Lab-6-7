@@ -40,10 +40,10 @@ yarn-error.log*
 *.pem
 
 # WebStorm
-/.idea/
+.idea
 
 # AI tools (local configuration)
 .aider*
-.agents/ — shared agent instructions
-.grok/ — shared agent instructions
-.junie/ — shared agent instructions
+.agents
+.grok
+.junie
