@@ -1,5 +1,4 @@
 name: laba
-
 services:
   database:
     image: postgres:17.10
@@ -49,25 +48,6 @@ services:
     depends_on:
       database:
         condition: service_healthy
-    networks:
-      - laba-network
-
-  web:
-    image: ghcr.io/${GHCR_OWNER:-muhametshindenis}/barberbook-web:${IMAGE_TAG:-latest}
-    build:
-      context: ..
-      dockerfile: apps/web/Dockerfile
-    container_name: web
-    restart: always
-    ports:
-      - "3000:3000"
-    environment:
-      NODE_ENV: production
-      PORT: 3000
-      HOSTNAME: 0.0.0.0
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
-    depends_on:
-      - api
     networks:
       - laba-network
 

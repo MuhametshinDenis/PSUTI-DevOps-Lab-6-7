@@ -32,7 +32,7 @@ env:
 
 jobs:
   build:
-    name: Build and publish Docker images
+    name: Build and publish Docker image
     runs-on: ubuntu-latest
 
     steps:
@@ -66,7 +66,7 @@ jobs:
           AUTH_TOKEN_SECRET=dev-barberbook-token-secret
           AUTH_TOKEN_TTL_SECONDS=604800
           EOF
-          
+
           sed -i "s/IMAGE_TAG=.*/IMAGE_TAG=${IMAGE_TAG}/" infra/.env
 
       - name: Login to GHCR
@@ -76,31 +76,26 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build Docker images
+      - name: Build Docker image
         run: |
           docker compose \
             --env-file infra/.env \
             -f infra/docker-compose.yml \
-            build api web
+            build api
 
-      - name: Push Docker images
+      - name: Push Docker image
         run: |
           docker compose \
             --env-file infra/.env \
             -f infra/docker-compose.yml \
-            push api web
+            push api
 
-      - name: Tag images as latest
+      - name: Tag image as latest
         run: |
           docker tag \
             ghcr.io/${GHCR_OWNER}/barberbook-api:${IMAGE_TAG} \
             ghcr.io/${GHCR_OWNER}/barberbook-api:latest
-          
-          docker tag \
-            ghcr.io/${GHCR_OWNER}/barberbook-web:${IMAGE_TAG} \
-            ghcr.io/${GHCR_OWNER}/barberbook-web:latest
 
-      - name: Push latest images
+      - name: Push latest image
         run: |
           docker push ghcr.io/${GHCR_OWNER}/barberbook-api:latest
-          docker push ghcr.io/${GHCR_OWNER}/barberbook-web:latest

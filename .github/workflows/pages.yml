@@ -16,10 +16,43 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  DATABASE_USERNAME: username
+  DATABASE_PASSWORD: password
+  DATABASE_HOST: localhost
+  DATABASE_PORT: 5432
+  DATABASE_NAME: postgres
+  DATABASE_URL: postgresql://username:password@localhost:5432/postgres
+
+  APPLICATION_API_PORT: 8000
+  DOMAIN: muhametshindenis.github.io
+  APPLICATION_API_URL: https://muhametshindenis.github.io/api
+
+  CORS_ORIGIN: https://muhametshindenis.github.io,http://localhost:3000
+  CORS_CREDENTIALS: "true"
+
+  AUTH_TOKEN_SECRET: dev-barberbook-token-secret
+  AUTH_TOKEN_TTL_SECONDS: 604800
+
 jobs:
   build:
-    name: Build Web Application
+    name: Generate API Documentation
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17.10
+        env:
+          POSTGRES_USER: username
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U username -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout
@@ -39,22 +72,69 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma Client
+        run: pnpm --filter @repo/database database:generate
+
+      - name: Generate OpenAPI Documentation
+        run: pnpm --filter api swagger:generate
+
+      - name: Prepare GitHub Pages
+        run: |
+          mkdir -p public
+
+          cp apps/api/swagger/openapi.json public/openapi.json
+
+          cat > public/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="ru">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <meta name="description" content="BarberBook API Documentation">
+              <title>BarberBook API Documentation</title>
+
+              <link
+                rel="stylesheet"
+                href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"
+              />
+            </head>
+
+            <body>
+              <div id="swagger-ui"></div>
+
+              <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+
+              <script>
+                window.onload = () => {
+                  SwaggerUIBundle({
+                    url: "./openapi.json",
+                    dom_id: "#swagger-ui",
+                    deepLinking: true,
+                    persistAuthorization: true,
+                    displayRequestDuration: true,
+                    filter: true,
+                    tryItOutEnabled: true,
+                    presets: [
+                      SwaggerUIBundle.presets.apis,
+                    ],
+                    layout: "BaseLayout",
+                  })
+                }
+              </script>
+            </body>
+          </html>
+          EOF
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-
-      - name: Build Web Application
-        env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_API_URL: ""
-        run: pnpm --filter web build
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/web/out
+          path: public
 
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy API Documentation
     runs-on: ubuntu-latest
     needs: build
 

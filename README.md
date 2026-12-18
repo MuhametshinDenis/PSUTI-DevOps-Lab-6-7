@@ -10,20 +10,20 @@ BarberBook позволяет взаимодействовать с сервер
 
 ## Технологический стек
 
-| Технология | Назначение |
-|---|---|
-| TypeScript | Основной язык разработки |
-| TurboRepo | Управление монорепозиторием |
-| pnpm | Управление зависимостями |
-| NestJS | Серверное приложение |
-| Next.js | Клиентское приложение |
-| Prisma ORM | Работа с базой данных |
-| PostgreSQL | Реляционная база данных |
-| Docker | Контейнеризация приложений |
-| Docker Compose | Управление инфраструктурой |
-| GitHub Actions | CI/CD |
-| GitHub Container Registry | Хранение Docker-образов |
-| GitHub Pages | Публикация клиентского приложения |
+| Технология                | Назначение                        |
+| ------------------------- | --------------------------------- |
+| TypeScript                | Основной язык разработки          |
+| TurboRepo                 | Управление монорепозиторием       |
+| pnpm                      | Управление зависимостями          |
+| NestJS                    | Серверное приложение              |
+| Next.js                   | Клиентское приложение             |
+| Prisma ORM                | Работа с базой данных             |
+| PostgreSQL                | Реляционная база данных           |
+| Docker                    | Контейнеризация приложений        |
+| Docker Compose            | Управление инфраструктурой        |
+| GitHub Actions            | CI/CD                             |
+| GitHub Container Registry | Хранение Docker-образов           |
+| GitHub Pages              | Публикация клиентского приложения |
 
 ## Структура проекта
 
@@ -80,30 +80,30 @@ pnpm install
 
 ### Разработка
 
-| Команда | Описание |
-|---|---|
-| `pnpm dev` | Запуск приложений в режиме разработки |
-| `pnpm build` | Сборка всех приложений и пакетов |
-| `pnpm lint` | Проверка кода |
-| `pnpm check-types` | Проверка TypeScript |
-| `pnpm format` | Форматирование файлов |
+| Команда            | Описание                              |
+| ------------------ | ------------------------------------- |
+| `pnpm dev`         | Запуск приложений в режиме разработки |
+| `pnpm build`       | Сборка всех приложений и пакетов      |
+| `pnpm lint`        | Проверка кода                         |
+| `pnpm check-types` | Проверка TypeScript                   |
+| `pnpm format`      | Форматирование файлов                 |
 
 ### Работа с базой данных
 
-| Команда | Описание |
-|---|---|
-| `pnpm database:generate` | Генерация Prisma Client |
-| `pnpm database:migrate` | Выполнение миграций |
-| `pnpm database:reset` | Сброс базы данных |
-| `pnpm database:seed` | Заполнение базы начальными данными |
+| Команда                  | Описание                           |
+| ------------------------ | ---------------------------------- |
+| `pnpm database:generate` | Генерация Prisma Client            |
+| `pnpm database:migrate`  | Выполнение миграций                |
+| `pnpm database:reset`    | Сброс базы данных                  |
+| `pnpm database:seed`     | Заполнение базы начальными данными |
 
 ### Docker Compose
 
-| Команда | Описание |
-|---|---|
-| `pnpm compose:up` | Запуск инфраструктуры |
-| `pnpm compose:down` | Остановка инфраструктуры |
-| `pnpm compose:logs` | Просмотр логов |
+| Команда                | Описание                  |
+| ---------------------- | ------------------------- |
+| `pnpm compose:up`      | Запуск инфраструктуры     |
+| `pnpm compose:down`    | Остановка инфраструктуры  |
+| `pnpm compose:logs`    | Просмотр логов            |
 | `pnpm compose:restart` | Перезапуск инфраструктуры |
 
 ## Запуск инфраструктуры
@@ -153,20 +153,20 @@ docker compose \
 
 После запуска:
 
-| Сервис | Адрес |
-|---|---|
-| Web | http://localhost:3000 |
-| API | http://localhost:8000 |
-| PostgreSQL | localhost:5432 |
+| Сервис     | Адрес                 |
+| ---------- | --------------------- |
+| Web        | http://localhost:3000 |
+| API        | http://localhost:8000 |
+| PostgreSQL | localhost:5432        |
 
 ## Docker-образы
 
 Docker-образы публикуются автоматически в GitHub Container Registry.
 
-| Приложение | Docker Image |
-|---|---|
-| API | `ghcr.io/muhametshindenis/barberbook-api:latest` |
-| Web | `ghcr.io/muhametshindenis/barberbook-web:latest` |
+| Приложение | Docker Image                                     |
+| ---------- | ------------------------------------------------ |
+| API        | `ghcr.io/muhametshindenis/barberbook-api:latest` |
+| Web        | `ghcr.io/muhametshindenis/barberbook-web:latest` |
 
 Скачивание образа API:
 
