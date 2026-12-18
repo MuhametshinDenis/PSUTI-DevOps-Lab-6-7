@@ -101,26 +101,22 @@ jobs:
 
       - name: Create infrastructure env
         run: |
-          cat > infra/.env <<EOF
-          GHCR_OWNER=${GHCR_OWNER}
-          IMAGE_TAG=${IMAGE_TAG}
-
-          DATABASE_USERNAME=${DATABASE_USERNAME}
-          DATABASE_PASSWORD=${DATABASE_PASSWORD}
+          cat > infra/.env <<'EOF'
+          GHCR_OWNER=muhametshindenis
+          IMAGE_TAG=latest
+          DATABASE_USERNAME=username
+          DATABASE_PASSWORD=password
           DATABASE_HOST=database
-          DATABASE_PORT=${DATABASE_PORT}
-          DATABASE_NAME=${DATABASE_NAME}
-          DATABASE_URL=postgresql://${DATABASE_USERNAME}:${DATABASE_PASSWORD}@database:${DATABASE_PORT}/${DATABASE_NAME}
-
-          APPLICATION_API_PORT=${APPLICATION_API_PORT}
-          DOMAIN=${DOMAIN}
-
+          DATABASE_PORT=5432
+          DATABASE_NAME=postgres
+          DATABASE_URL=postgresql://username:password@database:5432/postgres
+          APPLICATION_API_PORT=8000
+          DOMAIN=muhametshindenis.github.io
           NODE_ENV=production
-          CORS_ORIGIN=${CORS_ORIGIN}
-          CORS_CREDENTIALS=${CORS_CREDENTIALS}
-
-          AUTH_TOKEN_SECRET=${AUTH_TOKEN_SECRET}
-          AUTH_TOKEN_TTL_SECONDS=${AUTH_TOKEN_TTL_SECONDS}
+          CORS_ORIGIN=https://muhametshindenis.github.io,http://localhost:3000
+          CORS_CREDENTIALS=true
+          AUTH_TOKEN_SECRET=dev-barberbook-token-secret
+          AUTH_TOKEN_TTL_SECONDS=604800
           EOF
 
       - name: Validate Compose

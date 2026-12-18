@@ -25,7 +25,7 @@ services:
       start_period: 10s
 
   api:
-    image: ghcr.io/${GHCR_OWNER}/barberbook-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GHCR_OWNER:-muhametshindenis}/barberbook-api:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: apps/api/Dockerfile
@@ -53,7 +53,7 @@ services:
       - laba-network
 
   web:
-    image: ghcr.io/${GHCR_OWNER}/barberbook-web:${IMAGE_TAG:-latest}
+    image: ghcr.io/${GHCR_OWNER:-muhametshindenis}/barberbook-web:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: apps/web/Dockerfile

@@ -45,6 +45,7 @@ jobs:
       - name: Build Web Application
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_API_URL: ""
         run: pnpm --filter web build
 
       - name: Upload Pages Artifact
