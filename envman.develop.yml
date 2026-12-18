@@ -5,7 +5,7 @@ variables:
   shared:
     domain:
       name: DOMAIN
-      value: 'stank-henchman-come.ngrok-free.dev'
+      value: 'muhametshindenis.github.io'
       scope: []
 
   # ==========================================================================
