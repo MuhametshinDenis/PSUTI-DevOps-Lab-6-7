@@ -34,7 +34,7 @@ services:
     ports:
       - "${APPLICATION_API_PORT:-8000}:8000"
     environment:
-      NODE_ENV: ${NODE_ENV:-production}
+      NODE_ENV: production
       DATABASE_URL: postgresql://${DATABASE_USERNAME:-username}:${DATABASE_PASSWORD:-password}@database:5432/${DATABASE_NAME:-postgres}
       DATABASE_HOST: database
       DATABASE_PORT: 5432
